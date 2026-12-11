@@ -22,7 +22,6 @@ package com.sakuraryoko.unplugged_afk.impl.commands;
 
 import java.util.function.Predicate;
 import javax.annotation.Nonnull;
-import com.google.common.base.Predicates;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 
@@ -88,7 +87,7 @@ public class PermsWrap
 	{
 		if (!ConfigWrap.mainOpt().advancedAdminOptions)
 		{
-			return Predicates.alwaysFalse();
+			return new FabricPermissionCommandCheck<>((x) -> false, y -> false);
 		}
 
 		return check(node, pl);
