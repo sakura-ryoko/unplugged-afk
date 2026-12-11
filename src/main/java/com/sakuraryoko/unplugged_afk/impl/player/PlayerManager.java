@@ -50,9 +50,10 @@ import com.sakuraryoko.unplugged_afk.impl.config.UnpluggedConfigHandler;
 import com.sakuraryoko.unplugged_afk.impl.config.data.options.PlayerOptions;
 import com.sakuraryoko.unplugged_afk.impl.events.ServerEventsHandler;
 import com.sakuraryoko.unplugged_afk.impl.modinit.InitWrap;
-import com.sakuraryoko.unplugged_afk.impl.modinit.UnpluggedInit;
-import com.sakuraryoko.unplugged_afk.impl.player.wrap.*;
 import com.sakuraryoko.unplugged_afk.impl.player.unplugged.*;
+import com.sakuraryoko.unplugged_afk.impl.player.wrap.GameWrap;
+import com.sakuraryoko.unplugged_afk.impl.player.wrap.PosWrap;
+import com.sakuraryoko.unplugged_afk.impl.player.wrap.ProfileWrap;
 
 @ApiStatus.Internal
 public class PlayerManager
@@ -393,10 +394,16 @@ public class PlayerManager
 	}
 
 	@ApiStatus.Internal
+	//#if MC >= 26.4
+	//$$ public ImmutableList<GameProfile> getSpawnCommandSuggestions(MinecraftServer server)
+	//$$ {
+		//$$ ImmutableList.Builder<GameProfile> builder = ImmutableList.builder();
+	//#else
 	public ImmutableList<GameProfile> getSpawnCommandSuggestions(@Nonnull CommandContext<CommandSourceStack> ctx)
 	{
 		ImmutableList.Builder<GameProfile> builder = ImmutableList.builder();
 		MinecraftServer server = ctx.getSource().getServer();
+	//#endif
 		PlayerList playerList = server.getPlayerList();
 		final List<ServerPlayer> players = playerList.getPlayers();
 
@@ -425,10 +432,16 @@ public class PlayerManager
 	}
 
 	@ApiStatus.Internal
+	//#if MC >= 26.4
+	//$$ public ImmutableList<GameProfile> getKickCommandSuggestions(MinecraftServer server)
+	//$$ {
+		//$$ ImmutableList.Builder<GameProfile> builder = ImmutableList.builder();
+	//#else
 	public ImmutableList<GameProfile> getKickCommandSuggestions(@Nonnull CommandContext<CommandSourceStack> ctx)
 	{
 		ImmutableList.Builder<GameProfile> builder = ImmutableList.builder();
 		MinecraftServer server = ctx.getSource().getServer();
+	//#endif
 		PlayerList playerList = server.getPlayerList();
 		final List<ServerPlayer> players = playerList.getPlayers();
 

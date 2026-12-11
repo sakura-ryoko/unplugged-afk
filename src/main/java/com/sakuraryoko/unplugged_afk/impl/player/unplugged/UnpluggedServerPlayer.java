@@ -308,7 +308,9 @@ public class UnpluggedServerPlayer extends ServerPlayer
 			PlayerEventsHandler.getInstance().addShouldHideJoin(name);
 		}
 
-		//#if MC >= 1.20.6
+		//#if MC >= 26.4
+		//$$ pl.placeNewPlayer(new UnpluggedConnection(PacketFlow.SERVERBOUND), shadow, CommonListenerCookie.createInitial(profile, true));
+		//#elseif MC >= 1.20.6
 		//$$ pl.placeNewPlayer(new UnpluggedConnection(PacketFlow.SERVERBOUND), shadow, new CommonListenerCookie(profile, 0, ClientInformation.createDefault(), true));
 		//#elseif MC >= 1.20.2
 		//$$ pl.placeNewPlayer(new UnpluggedConnection(PacketFlow.SERVERBOUND), shadow, new CommonListenerCookie(profile, 0, ClientInformation.createDefault()));
@@ -457,7 +459,9 @@ public class UnpluggedServerPlayer extends ServerPlayer
 			shadow.startingPosition = () -> onStartingPositonWrap(shadow, pos);
 		}
 
-		//#if MC >= 1.20.6
+		//#if MC >= 26.4
+		//$$ pl.placeNewPlayer(new UnpluggedConnection(PacketFlow.SERVERBOUND), shadow, CommonListenerCookie.createInitial(profile, true));
+		//#elseif MC >= 1.20.6
 		//$$ pl.placeNewPlayer(new UnpluggedConnection(PacketFlow.SERVERBOUND), shadow, new CommonListenerCookie(profile, 0, ClientInformation.createDefault(), true));
 		//#elseif MC >= 1.20.2
 		//$$ pl.placeNewPlayer(new UnpluggedConnection(PacketFlow.SERVERBOUND), shadow, new CommonListenerCookie(profile, 0, ClientInformation.createDefault()));
